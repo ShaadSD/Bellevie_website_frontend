@@ -89,7 +89,7 @@ export default function ResetPasswordPage() {
             </Link>
             <h2 className="text-3xl font-black text-zinc-900 dark:text-white mb-6">Secure Your Account.</h2>
             <p className="text-zinc-500 font-medium leading-relaxed">
-                If you've forgotten your password, don't worry. Simply enter your registered phone number and a new password to regain access.
+                If you&apos;ve forgotten your password, don&apos;t worry. Simply enter your registered phone number and a new password to regain access.
             </p>
          </div>
       </div>

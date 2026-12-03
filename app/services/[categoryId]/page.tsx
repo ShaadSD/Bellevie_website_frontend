@@ -8,13 +8,7 @@ import {
   Activity
 } from 'lucide-react';
 import { API_BASE_URL } from '@/lib/constants';
-
-interface Subcategory {
-  id: number;
-  category: number;
-  name: string;
-  icon: string | null;
-}
+import { getAllSubcategories, type Subcategory } from '@/lib/subcategories';
 
 interface Category {
   id: number;
@@ -23,12 +17,7 @@ interface Category {
 }
 
 async function getSubcategories(categoryId: string): Promise<Subcategory[]> {
-  const response = await fetch(`${API_BASE_URL}/popular-service/subcategories/?category=${categoryId}`, {
-    headers: { 'accept': 'application/json' },
-    next: { revalidate: 3600 }
-  });
-  if (!response.ok) return [];
-  return response.json();
+  return getAllSubcategories(categoryId);
 }
 
 async function getCategories(): Promise<Category[]> {

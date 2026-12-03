@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { API_BASE_URL } from '@/lib/constants';
+import { getAllSubcategories } from '@/lib/subcategories';
 
 export async function GET(
   request: Request,
@@ -7,18 +7,7 @@ export async function GET(
 ) {
   const { id } = await params;
   try {
-    const response = await fetch(`${API_BASE_URL}/popular-service/subcategories/?category=${id}`, {
-      headers: {
-        'accept': 'application/json',
-      },
-      next: { revalidate: 3600 }
-    });
-
-    if (!response.ok) {
-      throw new Error(`API responded with status: ${response.status}`);
-    }
-
-    const data = await response.json();
+    const data = await getAllSubcategories(id);
     return NextResponse.json(data);
   } catch (error) {
     console.error('Proxy Subcategories API error:', error);

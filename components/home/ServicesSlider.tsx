@@ -42,7 +42,7 @@ export default function ServicesSlider() {
   };
 
   useEffect(() => {
-    setMounted(true);
+    const frame = window.requestAnimationFrame(() => setMounted(true));
     const fetchCategories = async () => {
       try {
         const response = await fetch('/api/categories');
@@ -59,6 +59,7 @@ export default function ServicesSlider() {
     };
 
     fetchCategories();
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   if (!mounted || (loading && categories.length === 0)) {

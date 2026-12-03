@@ -18,10 +18,22 @@ export default function Footer() {
               Providing excellence in care through innovation and technology.
             </p>
             <div className="flex gap-4">
-              {[FacebookIcon, TwitterIcon, InstagramIcon, LinkedinIcon].map((Icon, i) => (
-                <Link key={i} href="#" className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-[#33c2df] hover:border-[#33c2df]/30 transition-all">
+              {[
+                { Icon: FacebookIcon, href: "https://www.facebook.com/bellevieglobalhealthservices", label: "Facebook" },
+                { Icon: InstagramIcon, href: "https://www.instagram.com/bellevieglobalhealthservices/", label: "Instagram" },
+                { Icon: LinkedinIcon, href: "https://www.linkedin.com/in/bellevie-global-health-services/", label: "LinkedIn" },
+                { Icon: TwitterIcon, href: "#", label: "Twitter" },
+              ].map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Visit BelleVie on ${label}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-400 transition-all hover:border-[#33c2df]/30 hover:text-[#33c2df] dark:border-zinc-800 dark:bg-zinc-900"
+                >
                   <Icon size={20} />
-                </Link>
+                </a>
               ))}
             </div>
           </div>
@@ -35,6 +47,7 @@ export default function Footer() {
                 { name: "Book a Test", href: "/contact" },
                 // { name: "Medical Packages", href: "/packages" },
                 { name: "About Us", href: "/about" },
+                { name: "Articles", href: "/articles" },
                 { name: "Contact", href: "/contact" }
               ].map((item) => (
                 <li key={item.name}>

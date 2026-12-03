@@ -32,9 +32,9 @@ export default function ContactForm() {
       }
 
       setStatus("success");
-    } catch (error: any) {
+    } catch (error: unknown) {
       setStatus("error");
-      setErrorMessage(error.message || "Failed to send message.");
+      setErrorMessage(error instanceof Error ? error.message : "Failed to send message.");
     }
   };
 
