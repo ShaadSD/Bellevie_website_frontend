@@ -5,6 +5,7 @@ const backendUrl = process.env.NEXT_PUBLIC_BASE_URL
   : null;
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ['192.168.0.111'],
   images: {
     remotePatterns: [
       ...(backendUrl

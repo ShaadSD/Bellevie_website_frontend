@@ -20,8 +20,9 @@ export default function Bottombar() {
 
   React.useEffect(() => {
     const token = localStorage.getItem('auth_token');
+    let loginFrame: number | undefined;
     if (token) {
-      setIsLoggedIn(true);
+      loginFrame = window.requestAnimationFrame(() => setIsLoggedIn(true));
       // Fetch profile for name
       fetch('/api/auth/profile', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -32,6 +33,9 @@ export default function Bottombar() {
       })
       .catch(() => setIsLoggedIn(false));
     }
+    return () => {
+      if (loginFrame !== undefined) window.cancelAnimationFrame(loginFrame);
+    };
   }, [pathname]);
 
   return (

@@ -9,6 +9,7 @@ import { Menu, X, User, LogOut } from 'lucide-react';
 const navLinks = [
   { name: 'Doctors', href: '/doctor', hasDropdown: false },
   { name: 'About', href: '/about' },
+  { name: 'Article', href: '/articles' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -21,7 +22,8 @@ export default function Navbar() {
   // Check login status on mount
   React.useEffect(() => {
     const token = localStorage.getItem('auth_token');
-    setIsLoggedIn(!!token);
+    const frame = requestAnimationFrame(() => setIsLoggedIn(!!token));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
   const handleLogout = () => {
@@ -91,6 +93,35 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+
+      {isOpen && (
+        <div className="border-t border-zinc-200 bg-white px-4 py-5 dark:border-zinc-800 dark:bg-black md:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-5">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className={`text-sm font-black uppercase tracking-widest transition-colors ${
+                  pathname === link.href ? 'text-[#33c2df]' : 'text-zinc-600 hover:text-[#33c2df] dark:text-zinc-300'
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+            <div className="flex gap-4 border-t border-zinc-100 pt-5 dark:border-zinc-800">
+              {!isLoggedIn ? (
+                <>
+                  <Link href="/login" onClick={() => setIsOpen(false)} className="text-sm font-black uppercase tracking-widest text-zinc-600 dark:text-zinc-300">Login</Link>
+                  <Link href="/register" onClick={() => setIsOpen(false)} className="text-sm font-black uppercase tracking-widest text-[#33c2df]">Join Now</Link>
+                </>
+              ) : (
+                <Link href="/profile" onClick={() => setIsOpen(false)} className="text-sm font-black uppercase tracking-widest text-[#33c2df]">Profile</Link>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
